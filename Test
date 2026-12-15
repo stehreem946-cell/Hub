@@ -1,0 +1,454 @@
+--// PART 1: HAMZA BBU HUB 🔥 - Setup, Black BG & Crack Container
+local TweenService = game:GetService("TweenService")
+local Players = game:GetService("Players")
+local CoreGui = game:GetService("CoreGui")
+local LocalPlayer = Players.LocalPlayer
+
+if CoreGui:FindFirstChild("HamzaBBUHub") then
+    CoreGui:FindFirstChild("HamzaBBUHub"):Destroy()
+end
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "HamzaBBUHub"
+ScreenGui.IgnoreGuiInset = true
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Parent = CoreGui
+
+-- Pitch Black Background
+local LoadingFrame = Instance.new("Frame")
+LoadingFrame.Name = "LoadingFrame"
+LoadingFrame.Size = UDim2.new(1, 0, 1, 0)
+LoadingFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+LoadingFrame.BorderSizePixel = 0
+LoadingFrame.ZIndex = 10
+LoadingFrame.Parent = ScreenGui
+
+-- Beech Mein Khulne Wali Crack Container
+local CrackContainer = Instance.new("Frame")
+CrackContainer.Name = "CrackContainer"
+CrackContainer.AnchorPoint = Vector2.new(0.5, 0.5)
+CrackContainer.Position = UDim2.new(0.5, 0, 0.5, 0)
+CrackContainer.Size = UDim2.new(0, 0, 0, 4)
+CrackContainer.BackgroundColor3 = Color3.fromRGB(15, 10, 5)
+CrackContainer.BorderSizePixel = 0
+CrackContainer.ClipsDescendants = true
+CrackContainer.ZIndex = 11
+CrackContainer.Parent = LoadingFrame
+
+local CrackCorner = Instance.new("UICorner")
+CrackCorner.CornerRadius = UDim.new(0, 16)
+CrackCorner.Parent = CrackContainer
+
+local CrackStroke = Instance.new("UIStroke")
+CrackStroke.Color = Color3.fromRGB(255, 100, 0)
+CrackStroke.Thickness = 3
+CrackStroke.Transparency = 1
+CrackStroke.Parent = CrackContainer
+
+local InnerGlow = Instance.new("UIGradient")
+InnerGlow.Color = ColorSequence.new{
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 85, 0)),
+    ColorSequenceKeypoint.new(0.5, Color3.fromRGB(25, 10, 5)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 85, 0))
+}
+InnerGlow.Rotation = 90
+InnerGlow.Parent = CrackContainer
+
+-- Crack Ke Upar/Neeche Ke Glowing Edges
+local TopCrackLine = Instance.new("Frame")
+TopCrackLine.Size = UDim2.new(1, 0, 0, 2)
+TopCrackLine.Position = UDim2.new(0, 0, 0, 0)
+TopCrackLine.BackgroundColor3 = Color3.fromRGB(255, 170, 50)
+TopCrackLine.BorderSizePixel = 0
+TopCrackLine.ZIndex = 12
+TopCrackLine.Parent = CrackContainer
+
+local BottomCrackLine = Instance.new("Frame")
+BottomCrackLine.Size = UDim2.new(1, 0, 0, 2)
+BottomCrackLine.Position = UDim2.new(0, 0, 1, -2)
+BottomCrackLine.BackgroundColor3 = Color3.fromRGB(255, 170, 50)
+BottomCrackLine.BorderSizePixel = 0
+BottomCrackLine.ZIndex = 12
+BottomCrackLine.Parent = CrackContainer
+--// PART 2: HAMZA HUB Title, Lamborghini & CONTINUE Button
+local HubTitle = Instance.new("TextLabel")
+HubTitle.Name = "HubTitle"
+HubTitle.AnchorPoint = Vector2.new(0.5, 0.5)
+HubTitle.Position = UDim2.new(0.5, 0, 0.5, 0)
+HubTitle.Size = UDim2.new(0.9, 0, 0, 55)
+HubTitle.BackgroundTransparency = 1
+HubTitle.Text = "HAMZA HUB 🔥"
+HubTitle.Font = Enum.Font.GothamBlack
+HubTitle.TextSize = 42
+HubTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+HubTitle.TextTransparency = 1
+HubTitle.ZIndex = 13
+HubTitle.Parent = CrackContainer
+
+local TitleGradient = Instance.new("UIGradient")
+TitleGradient.Color = ColorSequence.new{
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 200, 0)),
+    ColorSequenceKeypoint.new(0.5, Color3.fromRGB(255, 85, 0)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 0, 50))
+}
+TitleGradient.Parent = HubTitle
+
+-- Lamborghini Graphic
+local LamboContainer = Instance.new("Frame")
+LamboContainer.Name = "LamboContainer"
+LamboContainer.AnchorPoint = Vector2.new(0.5, 0.5)
+LamboContainer.Position = UDim2.new(0.5, 0, 0.58, 0)
+LamboContainer.Size = UDim2.new(0, 260, 0, 85)
+LamboContainer.BackgroundTransparency = 1
+LamboContainer.ZIndex = 14
+LamboContainer.Parent = CrackContainer
+
+local LamboBody = Instance.new("Frame")
+LamboBody.AnchorPoint = Vector2.new(0.5, 0.5)
+LamboBody.Position = UDim2.new(0.5, 0, 0.55, 0)
+LamboBody.Size = UDim2.new(0, 220, 0, 32)
+LamboBody.BackgroundColor3 = Color3.fromRGB(255, 195, 0)
+LamboBody.BackgroundTransparency = 1
+LamboBody.BorderSizePixel = 0
+LamboBody.ZIndex = 15
+LamboBody.Parent = LamboContainer
+
+local BodyCorner = Instance.new("UICorner")
+BodyCorner.CornerRadius = UDim.new(0, 12)
+BodyCorner.Parent = LamboBody
+
+local LamboRoof = Instance.new("Frame")
+LamboRoof.AnchorPoint = Vector2.new(0.5, 0.5)
+LamboRoof.Position = UDim2.new(0.46, 0, 0.32, 0)
+LamboRoof.Size = UDim2.new(0, 115, 0, 24)
+LamboRoof.BackgroundColor3 = Color3.fromRGB(20, 20, 25)
+LamboRoof.BackgroundTransparency = 1
+LamboRoof.BorderSizePixel = 0
+LamboRoof.ZIndex = 14
+LamboRoof.Parent = LamboContainer
+
+local RoofCorner = Instance.new("UICorner")
+RoofCorner.CornerRadius = UDim.new(0, 10)
+RoofCorner.Parent = LamboRoof
+
+local RoofStroke = Instance.new("UIStroke")
+RoofStroke.Color = Color3.fromRGB(255, 195, 0)
+RoofStroke.Thickness = 2
+RoofStroke.Transparency = 1
+RoofStroke.Parent = LamboRoof
+
+local LamboSpoiler = Instance.new("Frame")
+LamboSpoiler.Position = UDim2.new(0.06, 0, 0.25, 0)
+LamboSpoiler.Size = UDim2.new(0, 24, 0, 6)
+LamboSpoiler.BackgroundColor3 = Color3.fromRGB(255, 195, 0)
+LamboSpoiler.BackgroundTransparency = 1
+LamboSpoiler.BorderSizePixel = 0
+LamboSpoiler.ZIndex = 15
+LamboSpoiler.Parent = LamboContainer
+
+local Headlight = Instance.new("Frame")
+Headlight.Position = UDim2.new(0.88, 0, 0.45, 0)
+Headlight.Size = UDim2.new(0, 18, 0, 6)
+Headlight.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Headlight.BackgroundTransparency = 1
+Headlight.BorderSizePixel = 0
+Headlight.ZIndex = 16
+Headlight.Parent = LamboContainer
+
+local function CreateWheel(xPos)
+    local Wheel = Instance.new("Frame")
+    Wheel.AnchorPoint = Vector2.new(0.5, 0.5)
+    Wheel.Position = UDim2.new(xPos, 0, 0.72, 0)
+    Wheel.Size = UDim2.new(0, 36, 0, 36)
+    Wheel.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+    Wheel.BackgroundTransparency = 1
+    Wheel.ZIndex = 16
+    Wheel.Parent = LamboContainer
+
+    local WCorner = Instance.new("UICorner")
+    WCorner.CornerRadius = UDim.new(1, 0)
+    WCorner.Parent = Wheel
+
+    local Rim = Instance.new("UIStroke")
+    Rim.Color = Color3.fromRGB(255, 195, 0)
+    Rim.Thickness = 3
+    Rim.Transparency = 1
+    Rim.Parent = Wheel
+
+    return Wheel, Rim
+end
+
+local RearWheel, RearRim = CreateWheel(0.25)
+local FrontWheel, FrontRim = CreateWheel(0.75)
+
+local LamboText = Instance.new("TextLabel")
+LamboText.AnchorPoint = Vector2.new(0.5, 0.5)
+LamboText.Position = UDim2.new(0.5, 0, 0.98, 0)
+LamboText.Size = UDim2.new(1, 0, 0, 20)
+LamboText.BackgroundTransparency = 1
+LamboText.Text = "LAMBORGHINI EDITION"
+LamboText.Font = Enum.Font.GothamBold
+LamboText.TextSize = 12
+LamboText.TextColor3 = Color3.fromRGB(255, 195, 0)
+LamboText.TextTransparency = 1
+LamboText.ZIndex = 16
+LamboText.Parent = LamboContainer
+
+-- CONTINUE Button (Lamborghini ke neeche)
+local ContinueBtn = Instance.new("TextButton")
+ContinueBtn.Name = "ContinueBtn"
+ContinueBtn.AnchorPoint = Vector2.new(0.5, 0.5)
+ContinueBtn.Position = UDim2.new(0.5, 0, 0.86, 0)
+ContinueBtn.Size = UDim2.new(0, 210, 0, 44)
+ContinueBtn.BackgroundColor3 = Color3.fromRGB(255, 95, 0)
+ContinueBtn.BackgroundTransparency = 1
+ContinueBtn.Text = "CONTINUE  ➔"
+ContinueBtn.Font = Enum.Font.GothamBlack
+ContinueBtn.TextSize = 16
+ContinueBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+ContinueBtn.TextTransparency = 1
+ContinueBtn.AutoButtonColor = false
+ContinueBtn.Visible = false
+ContinueBtn.ZIndex = 18
+ContinueBtn.Parent = CrackContainer
+
+local BtnCorner = Instance.new("UICorner")
+BtnCorner.CornerRadius = UDim.new(0, 10)
+BtnCorner.Parent = ContinueBtn
+
+local BtnStroke = Instance.new("UIStroke")
+BtnStroke.Color = Color3.fromRGB(255, 220, 100)
+BtnStroke.Thickness = 2
+BtnStroke.Transparency = 1
+BtnStroke.Parent = ContinueBtn
+--// PART 3: Step-by-Step Animation & Main HAMZA BBU HUB 🔥 UI
+local MainHub = Instance.new("Frame")
+MainHub.Name = "MainHub"
+MainHub.AnchorPoint = Vector2.new(0.5, 0.5)
+MainHub.Position = UDim2.new(0.5, 0, 0.5, 0)
+MainHub.Size = UDim2.new(0, 520, 0, 340)
+MainHub.BackgroundColor3 = Color3.fromRGB(14, 14, 18)
+MainHub.BorderSizePixel = 0
+MainHub.Visible = false
+MainHub.Active = true
+MainHub.Draggable = true
+MainHub.Parent = ScreenGui
+
+local MainCorner = Instance.new("UICorner")
+MainCorner.CornerRadius = UDim.new(0, 14)
+MainCorner.Parent = MainHub
+
+local MainStroke = Instance.new("UIStroke")
+MainStroke.Color = Color3.fromRGB(255, 95, 0)
+MainStroke.Thickness = 2
+MainStroke.Parent = MainHub
+
+local TopBar = Instance.new("Frame")
+TopBar.Size = UDim2.new(1, 0, 0, 48)
+TopBar.BackgroundColor3 = Color3.fromRGB(22, 22, 28)
+TopBar.BorderSizePixel = 0
+TopBar.Parent = MainHub
+
+local TopCorner = Instance.new("UICorner")
+TopCorner.CornerRadius = UDim.new(0, 14)
+TopCorner.Parent = TopBar
+
+local HubHeader = Instance.new("TextLabel")
+HubHeader.Position = UDim2.new(0, 18, 0, 0)
+HubHeader.Size = UDim2.new(0.7, 0, 1, 0)
+HubHeader.BackgroundTransparency = 1
+HubHeader.Text = "HAMZA BBU HUB 🔥"
+HubHeader.Font = Enum.Font.GothamBlack
+HubHeader.TextSize = 19
+HubHeader.TextColor3 = Color3.fromRGB(255, 115, 0)
+HubHeader.TextXAlignment = Enum.TextXAlignment.Left
+HubHeader.Parent = TopBar
+
+local CloseBtn = Instance.new("TextButton")
+CloseBtn.AnchorPoint = Vector2.new(1, 0.5)
+CloseBtn.Position = UDim2.new(1, -14, 0.5, 0)
+CloseBtn.Size = UDim2.new(0, 30, 0, 30)
+CloseBtn.BackgroundColor3 = Color3.fromRGB(200, 45, 45)
+CloseBtn.Text = "X"
+CloseBtn.Font = Enum.Font.GothamBold
+CloseBtn.TextSize = 14
+CloseBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+CloseBtn.Parent = TopBar
+
+local CloseCorner = Instance.new("UICorner")
+CloseCorner.CornerRadius = UDim.new(0, 8)
+CloseCorner.Parent = CloseBtn
+
+CloseBtn.MouseButton1Click:Connect(function()
+    ScreenGui:Destroy()
+end)
+
+local ContentFrame = Instance.new("ScrollingFrame")
+ContentFrame.Position = UDim2.new(0, 15, 0, 60)
+ContentFrame.Size = UDim2.new(1, -30, 1, -75)
+ContentFrame.BackgroundTransparency = 1
+ContentFrame.ScrollBarThickness = 4
+ContentFrame.ScrollBarImageColor3 = Color3.fromRGB(255, 95, 0)
+ContentFrame.Parent = MainHub
+
+local UIList = Instance.new("UIListLayout")
+UIList.Padding = UDim.new(0, 10)
+UIList.SortOrder = Enum.SortOrder.LayoutOrder
+UIList.Parent = ContentFrame
+
+local function AddButton(title, desc, callback)
+    local BtnCard = Instance.new("TextButton")
+    BtnCard.Size = UDim2.new(1, -8, 0, 48)
+    BtnCard.BackgroundColor3 = Color3.fromRGB(24, 24, 32)
+    BtnCard.Text = ""
+    BtnCard.AutoButtonColor = false
+    BtnCard.Parent = ContentFrame
+
+    local CardCorner = Instance.new("UICorner")
+    CardCorner.CornerRadius = UDim.new(0, 10)
+    CardCorner.Parent = BtnCard
+
+    local CardStroke = Instance.new("UIStroke")
+    CardStroke.Color = Color3.fromRGB(45, 45, 55)
+    CardStroke.Thickness = 1
+    CardStroke.Parent = BtnCard
+
+    local TitleLbl = Instance.new("TextLabel")
+    TitleLbl.Position = UDim2.new(0, 14, 0, 6)
+    TitleLbl.Size = UDim2.new(1, -28, 0, 20)
+    TitleLbl.BackgroundTransparency = 1
+    TitleLbl.Text = title
+    TitleLbl.Font = Enum.Font.GothamBold
+    TitleLbl.TextSize = 15
+    TitleLbl.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TitleLbl.TextXAlignment = Enum.TextXAlignment.Left
+    TitleLbl.Parent = BtnCard
+
+    local DescLbl = Instance.new("TextLabel")
+    DescLbl.Position = UDim2.new(0, 14, 0, 25)
+    DescLbl.Size = UDim2.new(1, -28, 0, 16)
+    DescLbl.BackgroundTransparency = 1
+    DescLbl.Text = desc
+    DescLbl.Font = Enum.Font.Gotham
+    DescLbl.TextSize = 12
+    DescLbl.TextColor3 = Color3.fromRGB(160, 160, 175)
+    DescLbl.TextXAlignment = Enum.TextXAlignment.Left
+    DescLbl.Parent = BtnCard
+
+    BtnCard.MouseEnter:Connect(function()
+        TweenService:Create(CardStroke, TweenInfo.new(0.2), {Color = Color3.fromRGB(255, 95, 0)}):Play()
+    end)
+    BtnCard.MouseLeave:Connect(function()
+        TweenService:Create(CardStroke, TweenInfo.new(0.2), {Color = Color3.fromRGB(45, 45, 55)}):Play()
+    end)
+
+    BtnCard.MouseButton1Click:Connect(callback)
+end
+
+AddButton("⚡ Lamborghini Speed Boost (WalkSpeed 100)", "Character ki speed turbo boost karein", function()
+    if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("Humanoid") then
+        LocalPlayer.Character.Humanoid.WalkSpeed = 100
+    end
+end)
+
+AddButton("🚀 Super Jump Power (JumpPower 120)", "High jump enable karein", function()
+    if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("Humanoid") then
+        LocalPlayer.Character.Humanoid.UseJumpPower = true
+        LocalPlayer.Character.Humanoid.JumpPower = 120
+    end
+end)
+
+AddButton("🔄 Reset Character Stats", "Normal speed aur jump wapas layein", function()
+    if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("Humanoid") then
+        LocalPlayer.Character.Humanoid.WalkSpeed = 16
+        LocalPlayer.Character.Humanoid.JumpPower = 50
+    end
+end)
+
+AddButton("🔥 Infinite Yield Admin", "Universal admin commands load karein", function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source"))()
+end)
+
+-- Step-by-Step Loading Sequence
+task.spawn(function()
+    task.wait(0.5)
+    TweenService:Create(CrackStroke, TweenInfo.new(0.6), {Transparency = 0}):Play()
+    local crackLineTween = TweenService:Create(CrackContainer, TweenInfo.new(1.2, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
+        Size = UDim2.new(0, 480, 0, 6)
+    })
+    crackLineTween:Play()
+    crackLineTween.Completed:Wait()
+
+    task.wait(0.3)
+    local crackOpenTween = TweenService:Create(CrackContainer, TweenInfo.new(1.6, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {
+        Size = UDim2.new(0, 480, 0, 320)
+    })
+    crackOpenTween:Play()
+    task.wait(0.7)
+
+    HubTitle.Position = UDim2.new(0.5, 0, 0.45, 0)
+    TweenService:Create(HubTitle, TweenInfo.new(1.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+        Position = UDim2.new(0.5, 0, 0.20, 0),
+        TextTransparency = 0
+    }):Play()
+
+    task.wait(1.2)
+    LamboContainer.Position = UDim2.new(0.25, 0, 0.52, 0)
+    TweenService:Create(LamboContainer, TweenInfo.new(1.4, Enum.EasingStyle.Exponential, Enum.EasingDirection.Out), {
+        Position = UDim2.new(0.5, 0, 0.52, 0)
+    }):Play()
+
+    TweenService:Create(LamboBody, TweenInfo.new(1.0), {BackgroundTransparency = 0}):Play()
+    TweenService:Create(LamboRoof, TweenInfo.new(1.0), {BackgroundTransparency = 0}):Play()
+    TweenService:Create(RoofStroke, TweenInfo.new(1.0), {Transparency = 0}):Play()
+    TweenService:Create(LamboSpoiler, TweenInfo.new(1.0), {BackgroundTransparency = 0}):Play()
+    TweenService:Create(Headlight, TweenInfo.new(1.0), {BackgroundTransparency = 0}):Play()
+    TweenService:Create(RearWheel, TweenInfo.new(1.0), {BackgroundTransparency = 0}):Play()
+    TweenService:Create(RearRim, TweenInfo.new(1.0), {Transparency = 0}):Play()
+    TweenService:Create(FrontWheel, TweenInfo.new(1.0), {BackgroundTransparency = 0}):Play()
+    TweenService:Create(FrontRim, TweenInfo.new(1.0), {Transparency = 0}):Play()
+    TweenService:Create(LamboText, TweenInfo.new(1.2), {TextTransparency = 0}):Play()
+
+    task.wait(1.3)
+    ContinueBtn.Visible = true
+    ContinueBtn.Position = UDim2.new(0.5, 0, 0.92, 0)
+    TweenService:Create(ContinueBtn, TweenInfo.new(0.8, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+        Position = UDim2.new(0.5, 0, 0.85, 0),
+        BackgroundTransparency = 0,
+        TextTransparency = 0
+    }):Play()
+    TweenService:Create(BtnStroke, TweenInfo.new(0.8), {Transparency = 0}):Play()
+end)
+
+ContinueBtn.MouseEnter:Connect(function()
+    TweenService:Create(ContinueBtn, TweenInfo.new(0.2), {
+        Size = UDim2.new(0, 222, 0, 48),
+        BackgroundColor3 = Color3.fromRGB(255, 130, 0)
+    }):Play()
+end)
+
+ContinueBtn.MouseLeave:Connect(function()
+    TweenService:Create(ContinueBtn, TweenInfo.new(0.2), {
+        Size = UDim2.new(0, 210, 0, 44),
+        BackgroundColor3 = Color3.fromRGB(255, 95, 0)
+    }):Play()
+end)
+
+ContinueBtn.MouseButton1Click:Connect(function()
+    local fadeOut = TweenService:Create(LoadingFrame, TweenInfo.new(0.6, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+        BackgroundTransparency = 1
+    })
+    TweenService:Create(CrackContainer, TweenInfo.new(0.4), {
+        Size = UDim2.new(0, 0, 0, 0)
+    }):Play()
+    fadeOut:Play()
+    fadeOut.Completed:Wait()
+
+    LoadingFrame:Destroy()
+
+    MainHub.Visible = true
+    MainHub.Size = UDim2.new(0, 0, 0, 0)
+    TweenService:Create(MainHub, TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+        Size = UDim2.new(0, 520, 0, 340)
+    }):Play()
+end)
