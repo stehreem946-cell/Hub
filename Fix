@@ -1,0 +1,544 @@
+--// PART 1: Safe GUI + Earth Crack + Smoke Setup
+local TweenService = game:GetService("TweenService")
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+local function GetSafeGuiParent()
+    local ok, cg = pcall(function()
+        return game:GetService("CoreGui")
+    end)
+    if ok and cg then
+        local testOk = pcall(function()
+            local f = Instance.new("Folder")
+            f.Name = "_HBTest"
+            f.Parent = cg
+            f:Destroy()
+        end)
+        if testOk then
+            return cg
+        end
+    end
+    return LocalPlayer:WaitForChild("PlayerGui")
+end
+
+local GuiParent = GetSafeGuiParent()
+if GuiParent:FindFirstChild("HamzaBBUHub") then
+    GuiParent:FindFirstChild("HamzaBBUHub"):Destroy()
+end
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "HamzaBBUHub"
+ScreenGui.IgnoreGuiInset = true
+ScreenGui.ResetOnSpawn = false
+ScreenGui.DisplayOrder = 999
+ScreenGui.Parent = GuiParent
+
+local LoadingFrame = Instance.new("Frame")
+LoadingFrame.Name = "LoadingFrame"
+LoadingFrame.Size = UDim2.new(1, 0, 1, 0)
+LoadingFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+LoadingFrame.BorderSizePixel = 0
+LoadingFrame.ZIndex = 10
+LoadingFrame.Parent = ScreenGui
+
+-- Beech mein crack turant thoda visible taaki black screen stuck na lage
+local CrackZone = Instance.new("Frame")
+CrackZone.Name = "CrackZone"
+CrackZone.AnchorPoint = Vector2.new(0.5, 0.5)
+CrackZone.Position = UDim2.new(0.5, 0, 0.5, 0)
+CrackZone.Size = UDim2.new(0, 80, 0, 10)
+CrackZone.BackgroundColor3 = Color3.fromRGB(5, 5, 8)
+CrackZone.BorderSizePixel = 0
+CrackZone.ClipsDescendants = true
+CrackZone.ZIndex = 11
+CrackZone.Parent = LoadingFrame
+
+local function BuildFissure(isTop)
+    local folder = Instance.new("Frame")
+    folder.Size = UDim2.new(1, 0, 0, 16)
+    folder.Position = UDim2.new(0, 0, isTop and 0 or 1, isTop and 0 or -16)
+    folder.BackgroundTransparency = 1
+    folder.ZIndex = 25
+    folder.Parent = CrackZone
+
+    local pts = {
+        {0.00, 0.65}, {0.10, 0.20}, {0.20, 0.80}, {0.32, 0.15},
+        {0.44, 0.75}, {0.56, 0.18}, {0.68, 0.82}, {0.80, 0.22},
+        {0.90, 0.72}, {1.00, 0.35}
+    }
+    for i = 1, #pts - 1 do
+        local x1, y1 = pts[i][1], pts[i][2]
+        local x2, y2 = pts[i + 1][1], pts[i + 1][2]
+        local dx = (x2 - x1) * 520
+        local dy = (y2 - y1) * 16
+        local seg = Instance.new("Frame")
+        seg.AnchorPoint = Vector2.new(0.5, 0.5)
+        seg.Position = UDim2.new((x1 + x2) / 2, 0, (y1 + y2) / 2, 0)
+        seg.Size = UDim2.new(0, math.sqrt(dx * dx + dy * dy) + 3, 0, 3)
+        seg.Rotation = math.deg(math.atan2(dy, dx))
+        seg.BackgroundColor3 = Color3.fromRGB(255, 105, 15)
+        seg.BorderSizePixel = 0
+        seg.ZIndex = 25
+        seg.Parent = folder
+    end
+end
+BuildFissure(true)
+BuildFissure(false)
+
+local SmokeGroup = Instance.new("Frame")
+SmokeGroup.Name = "SmokeGroup"
+SmokeGroup.AnchorPoint = Vector2.new(0.5, 0.5)
+SmokeGroup.Position = UDim2.new(0.55, 0, 0.72, 0)
+SmokeGroup.Size = UDim2.new(0.88, 0, 0, 120)
+SmokeGroup.BackgroundTransparency = 1
+SmokeGroup.ZIndex = 17
+SmokeGroup.Parent = CrackZone
+
+local smokePuffs = {}
+local puffData = {
+    {x = 0.20, y = 0.55, w = 140, h = 70, delay = 0.15},
+    {x = 0.36, y = 0.42, w = 180, h = 90, delay = 0.00},
+    {x = 0.52, y = 0.50, w = 210, h = 100, delay = 0.08},
+    {x = 0.68, y = 0.42, w = 180, h = 90, delay = 0.00},
+    {x = 0.84, y = 0.55, w = 140, h = 70, delay = 0.15},
+}
+
+for _, d in ipairs(puffData) do
+    local puff = Instance.new("Frame")
+    puff.AnchorPoint = Vector2.new(0.5, 0.5)
+    puff.Position = UDim2.new(d.x, 0, d.y, 0)
+    puff.Size = UDim2.new(0, d.w * 0.35, 0, d.h * 0.35)
+    puff.BackgroundColor3 = Color3.fromRGB(155, 160, 170)
+    puff.BackgroundTransparency = 1
+    puff.BorderSizePixel = 0
+    puff.ZIndex = 17
+    puff.Parent = SmokeGroup
+
+    local pc = Instance.new("UICorner")
+    pc.CornerRadius = UDim.new(1, 0)
+    pc.Parent = puff
+
+    table.insert(smokePuffs, {frame = puff, data = d})
+end
+--// PART 2: Top-Left HAMZA HUB + Detailed 3D Lamborghini + Continue
+local TopLeftTitle = Instance.new("Frame")
+TopLeftTitle.Name = "TopLeftTitle"
+TopLeftTitle.AnchorPoint = Vector2.new(0, 0)
+TopLeftTitle.Position = UDim2.new(0.03, 0, 0.10, 0)
+TopLeftTitle.Size = UDim2.new(0, 170, 0, 85)
+TopLeftTitle.BackgroundTransparency = 1
+TopLeftTitle.ZIndex = 22
+TopLeftTitle.Parent = CrackZone
+
+local HamzaTopLabel = Instance.new("TextLabel")
+HamzaTopLabel.Position = UDim2.new(0, 0, 0, 0)
+HamzaTopLabel.Size = UDim2.new(1, 0, 0, 36)
+HamzaTopLabel.BackgroundTransparency = 1
+HamzaTopLabel.Text = "HAMZA"
+HamzaTopLabel.Font = Enum.Font.GothamBlack
+HamzaTopLabel.TextSize = 28
+HamzaTopLabel.TextColor3 = Color3.fromRGB(255, 210, 50)
+HamzaTopLabel.TextTransparency = 1
+HamzaTopLabel.TextXAlignment = Enum.TextXAlignment.Left
+HamzaTopLabel.ZIndex = 22
+HamzaTopLabel.Parent = TopLeftTitle
+
+local HubTopLabel = Instance.new("TextLabel")
+HubTopLabel.Position = UDim2.new(0, 0, 0, 34)
+HubTopLabel.Size = UDim2.new(1, 0, 0, 36)
+HubTopLabel.BackgroundTransparency = 1
+HubTopLabel.Text = "HUB 🔥"
+HubTopLabel.Font = Enum.Font.GothamBlack
+HubTopLabel.TextSize = 28
+HubTopLabel.TextColor3 = Color3.fromRGB(255, 90, 0)
+HubTopLabel.TextTransparency = 1
+HubTopLabel.TextXAlignment = Enum.TextXAlignment.Left
+HubTopLabel.ZIndex = 22
+HubTopLabel.Parent = TopLeftTitle
+
+-- Detailed 3D Front Lamborghini
+local Lambo3D = Instance.new("Frame")
+Lambo3D.Name = "DetailedLambo3D"
+Lambo3D.AnchorPoint = Vector2.new(0.5, 0.5)
+Lambo3D.Position = UDim2.new(0.58, 0, 0.48, 0)
+Lambo3D.Size = UDim2.new(0, 120, 0, 52)
+Lambo3D.BackgroundTransparency = 1
+Lambo3D.ZIndex = 19
+Lambo3D.Parent = CrackZone
+
+local CabinGlass = Instance.new("Frame")
+CabinGlass.AnchorPoint = Vector2.new(0.5, 0.5)
+CabinGlass.Position = UDim2.new(0.5, 0, 0.22, 0)
+CabinGlass.Size = UDim2.new(0.56, 0, 0.30, 0)
+CabinGlass.BackgroundColor3 = Color3.fromRGB(16, 20, 28)
+CabinGlass.BackgroundTransparency = 1
+CabinGlass.BorderSizePixel = 0
+CabinGlass.ZIndex = 18
+CabinGlass.Parent = Lambo3D
+
+local CabinCorner = Instance.new("UICorner")
+CabinCorner.CornerRadius = UDim.new(0, 12)
+CabinCorner.Parent = CabinGlass
+
+local CabinStroke = Instance.new("UIStroke")
+CabinStroke.Color = Color3.fromRGB(255, 185, 0)
+CabinStroke.Thickness = 2
+CabinStroke.Transparency = 1
+CabinStroke.Parent = CabinGlass
+
+local function MakeMirror(xPos, rot)
+    local m = Instance.new("Frame")
+    m.AnchorPoint = Vector2.new(0.5, 0.5)
+    m.Position = UDim2.new(xPos, 0, 0.36, 0)
+    m.Size = UDim2.new(0.11, 0, 0.09, 0)
+    m.Rotation = rot
+    m.BackgroundColor3 = Color3.fromRGB(255, 190, 0)
+    m.BackgroundTransparency = 1
+    m.BorderSizePixel = 0
+    m.ZIndex = 20
+    m.Parent = Lambo3D
+    local mc = Instance.new("UICorner")
+    mc.CornerRadius = UDim.new(0, 4)
+    mc.Parent = m
+    return m
+end
+
+local LeftMirror = MakeMirror(0.18, 12)
+local RightMirror = MakeMirror(0.82, -12)
+
+local HoodMain = Instance.new("Frame")
+HoodMain.AnchorPoint = Vector2.new(0.5, 0.5)
+HoodMain.Position = UDim2.new(0.5, 0, 0.50, 0)
+HoodMain.Size = UDim2.new(0.92, 0, 0.34, 0)
+HoodMain.BackgroundColor3 = Color3.fromRGB(255, 195, 0)
+HoodMain.BackgroundTransparency = 1
+HoodMain.BorderSizePixel = 0
+HoodMain.ZIndex = 19
+HoodMain.Parent = Lambo3D
+
+local HoodCorner = Instance.new("UICorner")
+HoodCorner.CornerRadius = UDim.new(0, 9)
+HoodCorner.Parent = HoodMain
+
+local function MakeHoodLine(xPos)
+    local line = Instance.new("Frame")
+    line.AnchorPoint = Vector2.new(0.5, 0.5)
+    line.Position = UDim2.new(xPos, 0, 0.5, 0)
+    line.Size = UDim2.new(0.015, 0, 0.78, 0)
+    line.BackgroundColor3 = Color3.fromRGB(130, 75, 0)
+    line.BackgroundTransparency = 1
+    line.BorderSizePixel = 0
+    line.ZIndex = 20
+    line.Parent = HoodMain
+    return line
+end
+
+local HoodLineL = MakeHoodLine(0.28)
+local HoodLineC = MakeHoodLine(0.50)
+local HoodLineR = MakeHoodLine(0.72)
+
+local BumperMain = Instance.new("Frame")
+BumperMain.AnchorPoint = Vector2.new(0.5, 0.5)
+BumperMain.Position = UDim2.new(0.5, 0, 0.78, 0)
+BumperMain.Size = UDim2.new(1.0, 0, 0.34, 0)
+BumperMain.BackgroundColor3 = Color3.fromRGB(20, 20, 26)
+BumperMain.BackgroundTransparency = 1
+BumperMain.BorderSizePixel = 0
+BumperMain.ZIndex = 19
+BumperMain.Parent = Lambo3D
+
+local BumperCorner = Instance.new("UICorner")
+BumperCorner.CornerRadius = UDim.new(0, 7)
+BumperCorner.Parent = BumperMain
+
+local BumperStroke = Instance.new("UIStroke")
+BumperStroke.Color = Color3.fromRGB(255, 185, 0)
+BumperStroke.Thickness = 2
+BumperStroke.Transparency = 1
+BumperStroke.Parent = BumperMain
+
+local function MakeIntake(xPos)
+    local intake = Instance.new("Frame")
+    intake.AnchorPoint = Vector2.new(0.5, 0.5)
+    intake.Position = UDim2.new(xPos, 0, 0.52, 0)
+    intake.Size = UDim2.new(0.22, 0, 0.62, 0)
+    intake.BackgroundColor3 = Color3.fromRGB(8, 8, 11)
+    intake.BackgroundTransparency = 1
+    intake.BorderSizePixel = 0
+    intake.ZIndex = 20
+    intake.Parent = BumperMain
+    local ic = Instance.new("UICorner")
+    ic.CornerRadius = UDim.new(0, 4)
+    ic.Parent = intake
+    return intake
+end
+
+local IntakeL = MakeIntake(0.16)
+local IntakeR = MakeIntake(0.84)
+
+local GrilleMid = Instance.new("Frame")
+GrilleMid.AnchorPoint = Vector2.new(0.5, 0.5)
+GrilleMid.Position = UDim2.new(0.5, 0, 0.54, 0)
+GrilleMid.Size = UDim2.new(0.36, 0, 0.56, 0)
+GrilleMid.BackgroundColor3 = Color3.fromRGB(10, 10, 14)
+GrilleMid.BackgroundTransparency = 1
+GrilleMid.BorderSizePixel = 0
+GrilleMid.ZIndex = 20
+GrilleMid.Parent = BumperMain
+
+local function MakeHeadlight(xPos, rot)
+    local hl = Instance.new("Frame")
+    hl.AnchorPoint = Vector2.new(0.5, 0.5)
+    hl.Position = UDim2.new(xPos, 0, 0.56, 0)
+    hl.Size = UDim2.new(0.25, 0, 0.14, 0)
+    hl.Rotation = rot
+    hl.BackgroundColor3 = Color3.fromRGB(235, 250, 255)
+    hl.BackgroundTransparency = 1
+    hl.BorderSizePixel = 0
+    hl.ZIndex = 21
+    hl.Parent = Lambo3D
+    local hlc = Instance.new("UICorner")
+    hlc.CornerRadius = UDim.new(0, 4)
+    hlc.Parent = hl
+    return hl
+end
+
+local HeadlightL = MakeHeadlight(0.24, 15)
+local HeadlightR = MakeHeadlight(0.76, -15)
+
+local ContinueBtn = Instance.new("TextButton")
+ContinueBtn.Name = "ContinueBtn"
+ContinueBtn.AnchorPoint = Vector2.new(0.5, 0.5)
+ContinueBtn.Position = UDim2.new(0.5, 0, 0.85, 0)
+ContinueBtn.Size = UDim2.new(0, 220, 0, 44)
+ContinueBtn.BackgroundColor3 = Color3.fromRGB(255, 90, 0)
+ContinueBtn.BackgroundTransparency = 1
+ContinueBtn.Text = "CONTINUE  ➔"
+ContinueBtn.Font = Enum.Font.GothamBlack
+ContinueBtn.TextSize = 16
+ContinueBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+ContinueBtn.TextTransparency = 1
+ContinueBtn.AutoButtonColor = false
+ContinueBtn.Visible = false
+ContinueBtn.ZIndex = 16
+ContinueBtn.Parent = CrackZone
+
+local BtnCorner = Instance.new("UICorner")
+BtnCorner.CornerRadius = UDim.new(0, 10)
+BtnCorner.Parent = ContinueBtn
+--// PART 3: Animation + Open/Close Toggle + Main Hub UI
+local MainHub = Instance.new("Frame")
+MainHub.Name = "MainHub"
+MainHub.AnchorPoint = Vector2.new(0.5, 0.5)
+MainHub.Position = UDim2.new(0.5, 0, 0.5, 0)
+MainHub.Size = UDim2.new(0, 500, 0, 320)
+MainHub.BackgroundColor3 = Color3.fromRGB(14, 14, 18)
+MainHub.BorderSizePixel = 0
+MainHub.Visible = false
+MainHub.Active = true
+MainHub.Draggable = true
+MainHub.Parent = ScreenGui
+
+local MainCorner = Instance.new("UICorner")
+MainCorner.CornerRadius = UDim.new(0, 14)
+MainCorner.Parent = MainHub
+
+local MainStroke = Instance.new("UIStroke")
+MainStroke.Color = Color3.fromRGB(255, 95, 0)
+MainStroke.Thickness = 2
+MainStroke.Parent = MainHub
+
+local ToggleBtn = Instance.new("TextButton")
+ToggleBtn.Name = "OpenCloseToggle"
+ToggleBtn.AnchorPoint = Vector2.new(0, 0.5)
+ToggleBtn.Position = UDim2.new(0.02, 0, 0.5, 0)
+ToggleBtn.Size = UDim2.new(0, 125, 0, 38)
+ToggleBtn.BackgroundColor3 = Color3.fromRGB(200, 45, 45)
+ToggleBtn.Text = "CLOSE HUB"
+ToggleBtn.Font = Enum.Font.GothamBlack
+ToggleBtn.TextSize = 13
+ToggleBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+ToggleBtn.Visible = false
+ToggleBtn.Active = true
+ToggleBtn.Draggable = true
+ToggleBtn.ZIndex = 30
+ToggleBtn.Parent = ScreenGui
+
+local ToggleCorner = Instance.new("UICorner")
+ToggleCorner.CornerRadius = UDim.new(0, 10)
+ToggleCorner.Parent = ToggleBtn
+
+local isHubOpen = true
+local function SetHubState(open)
+    isHubOpen = open
+    if open then
+        MainHub.Visible = true
+        MainHub.Size = UDim2.new(0, 0, 0, 0)
+        TweenService:Create(MainHub, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+            Size = UDim2.new(0, 500, 0, 320)
+        }):Play()
+        ToggleBtn.Text = "CLOSE HUB"
+        ToggleBtn.BackgroundColor3 = Color3.fromRGB(200, 45, 45)
+    else
+        MainHub.Visible = false
+        ToggleBtn.Text = "OPEN HUB 🔥"
+        ToggleBtn.BackgroundColor3 = Color3.fromRGB(255, 95, 0)
+    end
+end
+
+ToggleBtn.MouseButton1Click:Connect(function()
+    SetHubState(not isHubOpen)
+end)
+
+local TopBar = Instance.new("Frame")
+TopBar.Size = UDim2.new(1, 0, 0, 46)
+TopBar.BackgroundColor3 = Color3.fromRGB(22, 22, 28)
+TopBar.BorderSizePixel = 0
+TopBar.Parent = MainHub
+
+local HubHeader = Instance.new("TextLabel")
+HubHeader.Position = UDim2.new(0, 16, 0, 0)
+HubHeader.Size = UDim2.new(0.7, 0, 1, 0)
+HubHeader.BackgroundTransparency = 1
+HubHeader.Text = "HAMZA BBU HUB 🔥"
+HubHeader.Font = Enum.Font.GothamBlack
+HubHeader.TextSize = 18
+HubHeader.TextColor3 = Color3.fromRGB(255, 115, 0)
+HubHeader.TextXAlignment = Enum.TextXAlignment.Left
+HubHeader.Parent = TopBar
+
+local CloseBtn = Instance.new("TextButton")
+CloseBtn.AnchorPoint = Vector2.new(1, 0.5)
+CloseBtn.Position = UDim2.new(1, -12, 0.5, 0)
+CloseBtn.Size = UDim2.new(0, 30, 0, 30)
+CloseBtn.BackgroundColor3 = Color3.fromRGB(200, 45, 45)
+CloseBtn.Text = "X"
+CloseBtn.Font = Enum.Font.GothamBold
+CloseBtn.TextSize = 14
+CloseBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+CloseBtn.Parent = TopBar
+
+CloseBtn.MouseButton1Click:Connect(function()
+    SetHubState(false)
+end)
+
+local ContentFrame = Instance.new("ScrollingFrame")
+ContentFrame.Position = UDim2.new(0, 14, 0, 56)
+ContentFrame.Size = UDim2.new(1, -28, 1, -70)
+ContentFrame.BackgroundTransparency = 1
+ContentFrame.ScrollBarThickness = 4
+ContentFrame.Parent = MainHub
+
+local UIList = Instance.new("UIListLayout")
+UIList.Padding = UDim.new(0, 8)
+UIList.Parent = ContentFrame
+
+local function AddButton(title, desc, callback)
+    local BtnCard = Instance.new("TextButton")
+    BtnCard.Size = UDim2.new(1, -6, 0, 46)
+    BtnCard.BackgroundColor3 = Color3.fromRGB(24, 24, 32)
+    BtnCard.Text = ""
+    BtnCard.Parent = ContentFrame
+
+    local cc = Instance.new("UICorner")
+    cc.CornerRadius = UDim.new(0, 10)
+    cc.Parent = BtnCard
+
+    local tLbl = Instance.new("TextLabel")
+    tLbl.Position = UDim2.new(0, 12, 0, 5)
+    tLbl.Size = UDim2.new(1, -24, 0, 20)
+    tLbl.BackgroundTransparency = 1
+    tLbl.Text = title
+    tLbl.Font = Enum.Font.GothamBold
+    tLbl.TextSize = 14
+    tLbl.TextColor3 = Color3.fromRGB(255, 255, 255)
+    tLbl.TextXAlignment = Enum.TextXAlignment.Left
+    tLbl.Parent = BtnCard
+
+    local dLbl = Instance.new("TextLabel")
+    dLbl.Position = UDim2.new(0, 12, 0, 24)
+    dLbl.Size = UDim2.new(1, -24, 0, 16)
+    dLbl.BackgroundTransparency = 1
+    dLbl.Text = desc
+    dLbl.Font = Enum.Font.Gotham
+    dLbl.TextSize = 11
+    dLbl.TextColor3 = Color3.fromRGB(165, 165, 180)
+    dLbl.TextXAlignment = Enum.TextXAlignment.Left
+    dLbl.Parent = BtnCard
+
+    BtnCard.MouseButton1Click:Connect(callback)
+end
+
+local function RunRemote(url)
+    local ok, err = pcall(function()
+        loadstring(game:HttpGet(url))()
+    end)
+    if not ok then
+        warn("HAMZA BBU HUB 🔥 Load Error: " .. tostring(err))
+    end
+end
+
+AddButton("⚡ Tryy Script", "stehreem946-cell/Hub/Tryy run karein", function()
+    RunRemote("https://raw.githubusercontent.com/stehreem946-cell/Hub/refs/heads/main/Tryy")
+end)
+
+AddButton("🚀 Try Script", "stehreem946-cell/Hub/Try run karein", function()
+    RunRemote("https://raw.githubusercontent.com/stehreem946-cell/Hub/refs/heads/main/Try")
+end)
+
+AddButton("🔥 Test Script", "stehreem946-cell/Hub/Test run karein", function()
+    RunRemote("https://raw.githubusercontent.com/stehreem946-cell/Hub/refs/heads/main/Test")
+end)
+
+task.spawn(function()
+    task.wait(0.25)
+    local openTween = TweenService:Create(CrackZone, TweenInfo.new(1.4, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {
+        Size = UDim2.new(0, 500, 0, 320)
+    })
+    openTween:Play()
+    task.wait(0.65)
+
+    TweenService:Create(HamzaTopLabel, TweenInfo.new(1.1), {TextTransparency = 0}):Play()
+    task.wait(0.35)
+    TweenService:Create(HubTopLabel, TweenInfo.new(1.1), {TextTransparency = 0}):Play()
+    task.wait(0.35)
+
+    local emerge = TweenService:Create(Lambo3D, TweenInfo.new(1.5, Enum.EasingStyle.Exponential, Enum.EasingDirection.Out), {
+        Position = UDim2.new(0.58, 0, 0.48, 0),
+        Size = UDim2.new(0, 255, 0, 112)
+    })
+    emerge:Play()
+
+    for _, obj in ipairs({
+        CabinGlass, CabinStroke, LeftMirror, RightMirror, HoodMain,
+        HoodLineL, HoodLineC, HoodLineR, BumperMain, BumperStroke,
+        IntakeL, IntakeR, GrilleMid, HeadlightL, HeadlightR
+    }) do
+        local prop = obj:IsA("UIStroke") and "Transparency" or "BackgroundTransparency"
+        TweenService:Create(obj, TweenInfo.new(1.0), {[prop] = 0}):Play()
+    end
+
+    emerge.Completed:Wait()
+
+    for _, item in ipairs(smokePuffs) do
+        task.delay(item.data.delay, function()
+            TweenService:Create(item.frame, TweenInfo.new(1.0), {
+                Size = UDim2.new(0, item.data.w, 0, item.data.h),
+                BackgroundTransparency = 0.35
+            }):Play()
+        end)
+    end
+
+    task.wait(0.75)
+    ContinueBtn.Visible = true
+    TweenService:Create(ContinueBtn, TweenInfo.new(1.1), {
+        BackgroundTransparency = 0,
+        TextTransparency = 0
+    }):Play()
+end)
+
+ContinueBtn.MouseButton1Click:Connect(function()
+    LoadingFrame:Destroy()
+    ToggleBtn.Visible = true
+    SetHubState(true)
+end)
