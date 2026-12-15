@@ -1,0 +1,645 @@
+--// PART 1: OG HAMZA HUB - Safe GUI, Neon Crimson Card & Left Panel
+local TweenService = game:GetService("TweenService")
+local RunService = game:GetService("RunService")
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+local function GetGuiRoot()
+    local ok, cg = pcall(function()
+        return game:GetService("CoreGui")
+    end)
+    if ok and cg then
+        local testOk = pcall(function()
+            local probe = Instance.new("Folder")
+            probe.Name = "_OGHamzaProbe"
+            probe.Parent = cg
+            probe:Destroy()
+        end)
+        if testOk then
+            return cg
+        end
+    end
+    return LocalPlayer:WaitForChild("PlayerGui")
+end
+
+local GuiRoot = GetGuiRoot()
+if GuiRoot:FindFirstChild("OGHamzaHubUI") then
+    GuiRoot:FindFirstChild("OGHamzaHubUI"):Destroy()
+end
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "OGHamzaHubUI"
+ScreenGui.IgnoreGuiInset = true
+ScreenGui.ResetOnSpawn = false
+ScreenGui.DisplayOrder = 999
+ScreenGui.Parent = GuiRoot
+
+-- Dark Backdrop + Subtle Crimson Ambient Circles
+local Backdrop = Instance.new("Frame")
+Backdrop.Name = "Backdrop"
+Backdrop.Size = UDim2.new(1, 0, 1, 0)
+Backdrop.BackgroundColor3 = Color3.fromRGB(8, 5, 7)
+Backdrop.BorderSizePixel = 0
+Backdrop.ZIndex = 10
+Backdrop.Parent = ScreenGui
+
+local bgDots = {
+    {x = 0.14, y = 0.22, s = 85, t = 0.88},
+    {x = 0.84, y = 0.18, s = 120, t = 0.90},
+    {x = 0.22, y = 0.78, s = 140, t = 0.89},
+    {x = 0.78, y = 0.82, s = 95, t = 0.88},
+}
+for _, d in ipairs(bgDots) do
+    local orb = Instance.new("Frame")
+    orb.AnchorPoint = Vector2.new(0.5, 0.5)
+    orb.Position = UDim2.new(d.x, 0, d.y, 0)
+    orb.Size = UDim2.new(0, d.s, 0, d.s)
+    orb.BackgroundColor3 = Color3.fromRGB(165, 25, 45)
+    orb.BackgroundTransparency = d.t
+    orb.BorderSizePixel = 0
+    orb.ZIndex = 11
+    orb.Parent = Backdrop
+    local c = Instance.new("UICorner")
+    c.CornerRadius = UDim.new(1, 0)
+    c.Parent = orb
+end
+
+-- Main Loading Card
+local LoadCard = Instance.new("Frame")
+LoadCard.Name = "LoadCard"
+LoadCard.AnchorPoint = Vector2.new(0.5, 0.5)
+LoadCard.Position = UDim2.new(0.5, 0, 0.5, 0)
+LoadCard.Size = UDim2.new(0.88, 0, 0.74, 0)
+LoadCard.BackgroundColor3 = Color3.fromRGB(14, 9, 12)
+LoadCard.BorderSizePixel = 0
+LoadCard.ZIndex = 12
+LoadCard.Parent = Backdrop
+
+local CardCorner = Instance.new("UICorner")
+CardCorner.CornerRadius = UDim.new(0, 18)
+CardCorner.Parent = LoadCard
+
+local CardStroke = Instance.new("UIStroke")
+CardStroke.Color = Color3.fromRGB(235, 55, 80)
+CardStroke.Thickness = 2
+CardStroke.Parent = LoadCard
+
+-- Top Status Pill ("3D V8 CORE" removed)
+local StatusPill = Instance.new("TextLabel")
+StatusPill.Position = UDim2.new(0.04, 0, 0.05, 0)
+StatusPill.Size = UDim2.new(0.55, 0, 0, 24)
+StatusPill.BackgroundColor3 = Color3.fromRGB(28, 13, 18)
+StatusPill.Text = "  ● SYSTEM ONLINE • CROWN & PULSAR READY"
+StatusPill.Font = Enum.Font.GothamBold
+StatusPill.TextSize = 11
+StatusPill.TextColor3 = Color3.fromRGB(255, 110, 130)
+StatusPill.TextXAlignment = Enum.TextXAlignment.Left
+StatusPill.ZIndex = 14
+StatusPill.Parent = LoadCard
+
+local PillCorner = Instance.new("UICorner")
+PillCorner.CornerRadius = UDim.new(1, 0)
+PillCorner.Parent = StatusPill
+
+-- Left Panel: OG HAMZA HUB + HAMZA + Welcome + Progress + Equalizer
+local LeftPanel = Instance.new("Frame")
+LeftPanel.Name = "LeftPanel"
+LeftPanel.Position = UDim2.new(0.04, 0, 0.16, 0)
+LeftPanel.Size = UDim2.new(0.52, 0, 0.78, 0)
+LeftPanel.BackgroundTransparency = 1
+LeftPanel.ZIndex = 14
+LeftPanel.Parent = LoadCard
+
+local BrandTitle = Instance.new("TextLabel")
+BrandTitle.Position = UDim2.new(0, 0, 0.0, 0)
+BrandTitle.Size = UDim2.new(1, 0, 0, 26)
+BrandTitle.BackgroundTransparency = 1
+BrandTitle.Text = "OG HAMZA HUB"
+BrandTitle.Font = Enum.Font.GothamBlack
+BrandTitle.TextSize = 22
+BrandTitle.TextColor3 = Color3.fromRGB(255, 70, 95)
+BrandTitle.TextXAlignment = Enum.TextXAlignment.Left
+BrandTitle.ZIndex = 15
+BrandTitle.Parent = LeftPanel
+
+local HeroName = Instance.new("TextLabel")
+HeroName.Position = UDim2.new(0, 0, 0.14, 0)
+HeroName.Size = UDim2.new(1, 0, 0, 44)
+HeroName.BackgroundTransparency = 1
+HeroName.Text = "HAMZA"
+HeroName.Font = Enum.Font.GothamBlack
+HeroName.TextSize = 38
+HeroName.TextColor3 = Color3.fromRGB(255, 255, 255)
+HeroName.TextXAlignment = Enum.TextXAlignment.Left
+HeroName.ZIndex = 15
+HeroName.Parent = LeftPanel
+
+local WelcomeLbl = Instance.new("TextLabel")
+WelcomeLbl.Position = UDim2.new(0, 0, 0.36, 0)
+WelcomeLbl.Size = UDim2.new(1, 0, 0, 20)
+WelcomeLbl.BackgroundTransparency = 1
+WelcomeLbl.Text = "Welcome, " .. tostring(LocalPlayer.Name)
+WelcomeLbl.Font = Enum.Font.GothamBold
+WelcomeLbl.TextSize = 13
+WelcomeLbl.TextColor3 = Color3.fromRGB(235, 225, 230)
+WelcomeLbl.TextXAlignment = Enum.TextXAlignment.Left
+WelcomeLbl.ZIndex = 15
+WelcomeLbl.Parent = LeftPanel
+
+local StageLbl = Instance.new("TextLabel")
+StageLbl.Position = UDim2.new(0, 0, 0.46, 0)
+StageLbl.Size = UDim2.new(1, 0, 0, 18)
+StageLbl.BackgroundTransparency = 1
+StageLbl.Text = "IGNITING SOLAR ORBITS & CORE..."
+StageLbl.Font = Enum.Font.GothamMedium
+StageLbl.TextSize = 11
+StageLbl.TextColor3 = Color3.fromRGB(185, 165, 172)
+StageLbl.TextXAlignment = Enum.TextXAlignment.Left
+StageLbl.ZIndex = 15
+StageLbl.Parent = LeftPanel
+
+local PercentLbl = Instance.new("TextLabel")
+PercentLbl.AnchorPoint = Vector2.new(0.5, 0)
+PercentLbl.Position = UDim2.new(0.5, 0, 0.57, 0)
+PercentLbl.Size = UDim2.new(1, 0, 0, 18)
+PercentLbl.BackgroundTransparency = 1
+PercentLbl.Text = ">>>>>> 0% <<<<<<"
+PercentLbl.Font = Enum.Font.GothamBold
+PercentLbl.TextSize = 12
+PercentLbl.TextColor3 = Color3.fromRGB(255, 95, 115)
+PercentLbl.ZIndex = 15
+PercentLbl.Parent = LeftPanel
+
+local BarTrack = Instance.new("Frame")
+BarTrack.Position = UDim2.new(0, 0, 0.67, 0)
+BarTrack.Size = UDim2.new(1, 0, 0, 8)
+BarTrack.BackgroundColor3 = Color3.fromRGB(36, 16, 22)
+BarTrack.BorderSizePixel = 0
+BarTrack.ZIndex = 15
+BarTrack.Parent = LeftPanel
+
+local BarCorner = Instance.new("UICorner")
+BarCorner.CornerRadius = UDim.new(1, 0)
+BarCorner.Parent = BarTrack
+
+local BarFill = Instance.new("Frame")
+BarFill.Size = UDim2.new(0, 0, 1, 0)
+BarFill.BackgroundColor3 = Color3.fromRGB(245, 55, 80)
+BarFill.BorderSizePixel = 0
+BarFill.ZIndex = 16
+BarFill.Parent = BarTrack
+
+local FillCorner = Instance.new("UICorner")
+FillCorner.CornerRadius = UDim.new(1, 0)
+FillCorner.Parent = BarFill
+
+-- Bottom Equalizer Bars
+local EqHolder = Instance.new("Frame")
+EqHolder.Position = UDim2.new(0, 0, 0.76, 0)
+EqHolder.Size = UDim2.new(1, 0, 0, 28)
+EqHolder.BackgroundTransparency = 1
+EqHolder.ZIndex = 15
+EqHolder.Parent = LeftPanel
+
+local eqBars = {}
+local barCount = 26
+for i = 1, barCount do
+    local b = Instance.new("Frame")
+    b.AnchorPoint = Vector2.new(0, 1)
+    b.Position = UDim2.new((i - 1) / barCount, 0, 1, 0)
+    b.Size = UDim2.new(1 / barCount - 0.012, 0, 0.35, 0)
+    b.BackgroundColor3 = (i % 4 == 0) and Color3.fromRGB(255, 130, 145) or Color3.fromRGB(220, 45, 70)
+    b.BorderSizePixel = 0
+    b.ZIndex = 15
+    b.Parent = EqHolder
+    local bc = Instance.new("UICorner")
+    bc.CornerRadius = UDim.new(1, 0)
+    bc.Parent = b
+    table.insert(eqBars, {bar = b, phase = i * 0.45})
+end
+--// PART 2: Live Working Solar System (Boxless) + Mode Select & Continue
+local SolarArea = Instance.new("Frame")
+SolarArea.Name = "SolarArea"
+SolarArea.AnchorPoint = Vector2.new(0.5, 0.5)
+SolarArea.Position = UDim2.new(0.77, 0, 0.54, 0)
+SolarArea.Size = UDim2.new(0.40, 0, 0.78, 0)
+SolarArea.BackgroundTransparency = 1 -- Koi box nahi, transparent space
+SolarArea.BorderSizePixel = 0
+SolarArea.ZIndex = 14
+SolarArea.Parent = LoadCard
+
+local SolarPivot = Instance.new("Frame")
+SolarPivot.Name = "SolarPivot"
+SolarPivot.AnchorPoint = Vector2.new(0.5, 0.5)
+SolarPivot.Position = UDim2.new(0.5, 0, 0.5, 0)
+SolarPivot.Size = UDim2.new(0, 210, 0, 210)
+SolarPivot.BackgroundTransparency = 1
+SolarPivot.ZIndex = 15
+SolarPivot.Parent = SolarArea
+
+-- Glowing Sun in Center
+local Sun = Instance.new("Frame")
+Sun.Name = "Sun"
+Sun.AnchorPoint = Vector2.new(0.5, 0.5)
+Sun.Position = UDim2.new(0.5, 0, 0.5, 0)
+Sun.Size = UDim2.new(0, 34, 0, 34)
+Sun.BackgroundColor3 = Color3.fromRGB(255, 185, 25)
+Sun.BorderSizePixel = 0
+Sun.ZIndex = 18
+Sun.Parent = SolarPivot
+
+local SunCorner = Instance.new("UICorner")
+SunCorner.CornerRadius = UDim.new(1, 0)
+SunCorner.Parent = Sun
+
+local SunHalo = Instance.new("Frame")
+SunHalo.AnchorPoint = Vector2.new(0.5, 0.5)
+SunHalo.Position = UDim2.new(0.5, 0, 0.5, 0)
+SunHalo.Size = UDim2.new(0, 46, 0, 46)
+SunHalo.BackgroundColor3 = Color3.fromRGB(255, 110, 15)
+SunHalo.BackgroundTransparency = 0.65
+SunHalo.BorderSizePixel = 0
+SunHalo.ZIndex = 17
+SunHalo.Parent = SolarPivot
+
+local HaloCorner = Instance.new("UICorner")
+HaloCorner.CornerRadius = UDim.new(1, 0)
+HaloCorner.Parent = SunHalo
+
+-- Working Orbiting Planets
+local planetsData = {
+    {radius = 28, size = 7,  speed = 2.6,  angle = 0.4, color = Color3.fromRGB(185, 185, 195), ring = false},
+    {radius = 42, size = 10, speed = 1.9,  angle = 1.8, color = Color3.fromRGB(240, 175, 95),  ring = false},
+    {radius = 58, size = 11, speed = 1.4,  angle = 3.1, color = Color3.fromRGB(65, 165, 255),  ring = false},
+    {radius = 73, size = 9,  speed = 1.05, angle = 4.5, color = Color3.fromRGB(235, 85, 65),   ring = false},
+    {radius = 90, size = 15, speed = 0.72, angle = 5.6, color = Color3.fromRGB(225, 165, 115), ring = false},
+    {radius = 105, size = 12, speed = 0.52, angle = 1.1, color = Color3.fromRGB(235, 205, 130), ring = true},
+}
+
+local activePlanets = {}
+for _, p in ipairs(planetsData) do
+    -- Orbit Ring Line
+    local orbitRing = Instance.new("Frame")
+    orbitRing.AnchorPoint = Vector2.new(0.5, 0.5)
+    orbitRing.Position = UDim2.new(0.5, 0, 0.5, 0)
+    orbitRing.Size = UDim2.new(0, p.radius * 2, 0, p.radius * 2)
+    orbitRing.BackgroundTransparency = 1
+    orbitRing.ZIndex = 15
+    orbitRing.Parent = SolarPivot
+
+    local oCorner = Instance.new("UICorner")
+    oCorner.CornerRadius = UDim.new(1, 0)
+    oCorner.Parent = orbitRing
+
+    local oStroke = Instance.new("UIStroke")
+    oStroke.Color = Color3.fromRGB(255, 110, 125)
+    oStroke.Thickness = 1
+    oStroke.Transparency = 0.72
+    oStroke.Parent = orbitRing
+
+    -- Planet Body
+    local planet = Instance.new("Frame")
+    planet.AnchorPoint = Vector2.new(0.5, 0.5)
+    planet.Size = UDim2.new(0, p.size, 0, p.size)
+    planet.BackgroundColor3 = p.color
+    planet.BorderSizePixel = 0
+    planet.ZIndex = 19
+    planet.Parent = SolarPivot
+
+    local pCorner = Instance.new("UICorner")
+    pCorner.CornerRadius = UDim.new(1, 0)
+    pCorner.Parent = planet
+
+    if p.ring then
+        local satRing = Instance.new("Frame")
+        satRing.AnchorPoint = Vector2.new(0.5, 0.5)
+        satRing.Position = UDim2.new(0.5, 0, 0.5, 0)
+        satRing.Size = UDim2.new(1.85, 0, 0.45, 0)
+        satRing.Rotation = -22
+        satRing.BackgroundTransparency = 1
+        satRing.ZIndex = 20
+        satRing.Parent = planet
+        local srStroke = Instance.new("UIStroke")
+        srStroke.Color = Color3.fromRGB(255, 225, 155)
+        srStroke.Thickness = 1.5
+        srStroke.Parent = satRing
+        local srCorner = Instance.new("UICorner")
+        srCorner.CornerRadius = UDim.new(1, 0)
+        srCorner.Parent = satRing
+    end
+
+    table.insert(activePlanets, {
+        body = planet,
+        radius = p.radius,
+        speed = p.speed,
+        angle = p.angle,
+    })
+end
+
+-- Mode Select Modal (100% hone ke baad open hoga)
+local ModeModal = Instance.new("Frame")
+ModeModal.Name = "ModeModal"
+ModeModal.AnchorPoint = Vector2.new(0.5, 0.5)
+ModeModal.Position = UDim2.new(0.5, 0, 0.5, 0)
+ModeModal.Size = UDim2.new(0.72, 0, 0.66, 0)
+ModeModal.BackgroundColor3 = Color3.fromRGB(16, 10, 14)
+ModeModal.BorderSizePixel = 0
+ModeModal.Visible = false
+ModeModal.ZIndex = 25
+ModeModal.Parent = Backdrop
+
+local ModalCorner = Instance.new("UICorner")
+ModalCorner.CornerRadius = UDim.new(0, 16)
+ModalCorner.Parent = ModeModal
+
+local ModalStroke = Instance.new("UIStroke")
+ModalStroke.Color = Color3.fromRGB(235, 55, 80)
+ModalStroke.Thickness = 2
+ModalStroke.Parent = ModeModal
+
+local ModeHeading = Instance.new("TextLabel")
+ModeHeading.Position = UDim2.new(0, 0, 0.08, 0)
+ModeHeading.Size = UDim2.new(1, 0, 0, 28)
+ModeHeading.BackgroundTransparency = 1
+ModeHeading.Text = "SELECT MODE"
+ModeHeading.Font = Enum.Font.GothamBlack
+ModeHeading.TextSize = 18
+ModeHeading.TextColor3 = Color3.fromRGB(255, 255, 255)
+ModeHeading.ZIndex = 26
+ModeHeading.Parent = ModeModal
+
+local chosenMode = "1. ONLY SPAMMER"
+
+local function MakeModeBtn(labelText, yPos, isDefault)
+    local btn = Instance.new("TextButton")
+    btn.AnchorPoint = Vector2.new(0.5, 0.5)
+    btn.Position = UDim2.new(0.5, 0, yPos, 0)
+    btn.Size = UDim2.new(0.86, 0, 0, 38)
+    btn.BackgroundColor3 = isDefault and Color3.fromRGB(36, 18, 24) or Color3.fromRGB(24, 15, 19)
+    btn.Text = labelText
+    btn.Font = Enum.Font.GothamBold
+    btn.TextSize = 13
+    btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    btn.ZIndex = 26
+    btn.Parent = ModeModal
+    local c = Instance.new("UICorner")
+    c.CornerRadius = UDim.new(0, 8)
+    c.Parent = btn
+    return btn
+end
+
+local ModeBtn1 = MakeModeBtn("1. ONLY SPAMMER", 0.36, true)
+local ModeBtn2 = MakeModeBtn("2. SPAMMER AND CHAT", 0.56, false)
+
+ModeBtn1.MouseButton1Click:Connect(function()
+    chosenMode = "1. ONLY SPAMMER"
+    ModeBtn1.BackgroundColor3 = Color3.fromRGB(52, 20, 30)
+    ModeBtn2.BackgroundColor3 = Color3.fromRGB(24, 15, 19)
+end)
+
+ModeBtn2.MouseButton1Click:Connect(function()
+    chosenMode = "2. SPAMMER AND CHAT"
+    ModeBtn2.BackgroundColor3 = Color3.fromRGB(52, 20, 30)
+    ModeBtn1.BackgroundColor3 = Color3.fromRGB(24, 15, 19)
+end)
+
+local ContinueBtn = Instance.new("TextButton")
+ContinueBtn.AnchorPoint = Vector2.new(0.5, 0.5)
+ContinueBtn.Position = UDim2.new(0.5, 0, 0.80, 0)
+ContinueBtn.Size = UDim2.new(0.86, 0, 0, 42)
+ContinueBtn.BackgroundColor3 = Color3.fromRGB(225, 42, 68)
+ContinueBtn.Text = "CONTINUE"
+ContinueBtn.Font = Enum.Font.GothamBlack
+ContinueBtn.TextSize = 15
+ContinueBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+ContinueBtn.ZIndex = 26
+ContinueBtn.Parent = ModeModal
+
+local ContCorner = Instance.new("UICorner")
+ContCorner.CornerRadius = UDim.new(0, 8)
+ContCorner.Parent = ContinueBtn
+--// PART 3: Solar Orbit Loop, Main OG HAMZA HUB UI & Toggle Button
+local MainUI = Instance.new("Frame")
+MainUI.Name = "MainUI"
+MainUI.AnchorPoint = Vector2.new(0.5, 0.5)
+MainUI.Position = UDim2.new(0.5, 0, 0.5, 0)
+MainUI.Size = UDim2.new(0, 520, 0, 330)
+MainUI.BackgroundColor3 = Color3.fromRGB(16, 11, 14)
+MainUI.BorderSizePixel = 0
+MainUI.Visible = false
+MainUI.Active = true
+MainUI.Draggable = true
+MainUI.ZIndex = 30
+MainUI.Parent = ScreenGui
+
+local MainCorner = Instance.new("UICorner")
+MainCorner.CornerRadius = UDim.new(0, 14)
+MainCorner.Parent = MainUI
+
+local MainStroke = Instance.new("UIStroke")
+MainStroke.Color = Color3.fromRGB(235, 55, 80)
+MainStroke.Thickness = 2
+MainStroke.Parent = MainUI
+
+local ToggleBtn = Instance.new("TextButton")
+ToggleBtn.Name = "ToggleBtn"
+ToggleBtn.AnchorPoint = Vector2.new(0, 0.5)
+ToggleBtn.Position = UDim2.new(0.02, 0, 0.5, 0)
+ToggleBtn.Size = UDim2.new(0, 118, 0, 36)
+ToggleBtn.BackgroundColor3 = Color3.fromRGB(225, 42, 68)
+ToggleBtn.Text = "CLOSE UI"
+ToggleBtn.Font = Enum.Font.GothamBlack
+ToggleBtn.TextSize = 12
+ToggleBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+ToggleBtn.Visible = false
+ToggleBtn.Active = true
+ToggleBtn.Draggable = true
+ToggleBtn.ZIndex = 35
+ToggleBtn.Parent = ScreenGui
+
+local ToggleCorner = Instance.new("UICorner")
+ToggleCorner.CornerRadius = UDim.new(0, 8)
+ToggleCorner.Parent = ToggleBtn
+
+local uiOpen = true
+local function SetHubVisible(state)
+    uiOpen = state
+    MainUI.Visible = state
+    ToggleBtn.Text = state and "CLOSE UI" or "OPEN HUB"
+end
+
+ToggleBtn.MouseButton1Click:Connect(function()
+    SetHubVisible(not uiOpen)
+end)
+
+local TopBar = Instance.new("Frame")
+TopBar.Size = UDim2.new(1, 0, 0, 44)
+TopBar.BackgroundColor3 = Color3.fromRGB(26, 15, 20)
+TopBar.BorderSizePixel = 0
+TopBar.ZIndex = 31
+TopBar.Parent = MainUI
+
+local TopTitle = Instance.new("TextLabel")
+TopTitle.Position = UDim2.new(0, 16, 0, 0)
+TopTitle.Size = UDim2.new(0.75, 0, 1, 0)
+TopTitle.BackgroundTransparency = 1
+TopTitle.Text = "OG HAMZA HUB"
+TopTitle.Font = Enum.Font.GothamBlack
+TopTitle.TextSize = 17
+TopTitle.TextColor3 = Color3.fromRGB(255, 85, 105)
+TopTitle.TextXAlignment = Enum.TextXAlignment.Left
+TopTitle.ZIndex = 32
+TopTitle.Parent = TopBar
+
+local ModeBadge = Instance.new("TextLabel")
+ModeBadge.AnchorPoint = Vector2.new(1, 0.5)
+ModeBadge.Position = UDim2.new(1, -14, 0.5, 0)
+ModeBadge.Size = UDim2.new(0, 160, 0, 24)
+ModeBadge.BackgroundColor3 = Color3.fromRGB(40, 18, 26)
+ModeBadge.Text = "1. ONLY SPAMMER"
+ModeBadge.Font = Enum.Font.GothamBold
+ModeBadge.TextSize = 11
+ModeBadge.TextColor3 = Color3.fromRGB(255, 180, 190)
+ModeBadge.ZIndex = 32
+ModeBadge.Parent = TopBar
+
+local BadgeCorner = Instance.new("UICorner")
+BadgeCorner.CornerRadius = UDim.new(1, 0)
+BadgeCorner.Parent = ModeBadge
+
+local ListScroll = Instance.new("ScrollingFrame")
+ListScroll.Position = UDim2.new(0, 14, 0, 54)
+ListScroll.Size = UDim2.new(1, -28, 1, -68)
+ListScroll.BackgroundTransparency = 1
+ListScroll.ScrollBarThickness = 3
+ListScroll.ZIndex = 31
+ListScroll.Parent = MainUI
+
+local ListLayout = Instance.new("UIListLayout")
+ListLayout.Padding = UDim.new(0, 8)
+ListLayout.Parent = ListScroll
+
+local function AddAction(name, info, fn)
+    local card = Instance.new("TextButton")
+    card.Size = UDim2.new(1, -6, 0, 44)
+    card.BackgroundColor3 = Color3.fromRGB(28, 17, 22)
+    card.Text = ""
+    card.ZIndex = 32
+    card.Parent = ListScroll
+
+    local c = Instance.new("UICorner")
+    c.CornerRadius = UDim.new(0, 8)
+    c.Parent = card
+
+    local t1 = Instance.new("TextLabel")
+    t1.Position = UDim2.new(0, 12, 0, 4)
+    t1.Size = UDim2.new(1, -24, 0, 18)
+    t1.BackgroundTransparency = 1
+    t1.Text = name
+    t1.Font = Enum.Font.GothamBold
+    t1.TextSize = 13
+    t1.TextColor3 = Color3.fromRGB(255, 255, 255)
+    t1.TextXAlignment = Enum.TextXAlignment.Left
+    t1.ZIndex = 33
+    t1.Parent = card
+
+    local t2 = Instance.new("TextLabel")
+    t2.Position = UDim2.new(0, 12, 0, 22)
+    t2.Size = UDim2.new(1, -24, 0, 16)
+    t2.BackgroundTransparency = 1
+    t2.Text = info
+    t2.Font = Enum.Font.Gotham
+    t2.TextSize = 11
+    t2.TextColor3 = Color3.fromRGB(185, 160, 170)
+    t2.TextXAlignment = Enum.TextXAlignment.Left
+    t2.ZIndex = 33
+    t2.Parent = card
+
+    card.MouseButton1Click:Connect(fn)
+end
+
+local function ExecUrl(url)
+    local ok, err = pcall(function()
+        loadstring(game:HttpGet(url))()
+    end)
+    if not ok then
+        warn("OG HAMZA HUB Error: " .. tostring(err))
+    end
+end
+
+AddAction("⚡ Run Fix Script", "stehreem946-cell/Hub/Fix load karein", function()
+    ExecUrl("https://raw.githubusercontent.com/stehreem946-cell/Hub/refs/heads/main/Fix")
+end)
+
+AddAction("🔥 Run Tryy Script", "stehreem946-cell/Hub/Tryy load karein", function()
+    ExecUrl("https://raw.githubusercontent.com/stehreem946-cell/Hub/refs/heads/main/Tryy")
+end)
+
+AddAction("🚀 Speed Boost (WalkSpeed 100)", "Character speed boost karein", function()
+    if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("Humanoid") then
+        LocalPlayer.Character.Humanoid.WalkSpeed = 100
+    end
+end)
+
+-- Working Solar System & Equalizer Loop
+local elapsedTime = 0
+local orbitConn
+orbitConn = RunService.RenderStepped:Connect(function(dt)
+    if not Backdrop.Parent then
+        if orbitConn then orbitConn:Disconnect() end
+        return
+    end
+    elapsedTime += dt
+
+    -- Sun pulse
+    local pulse = 1 + math.sin(elapsedTime * 3.5) * 0.12
+    SunHalo.Size = UDim2.new(0, 46 * pulse, 0, 46 * pulse)
+
+    -- Planets orbit around Sun
+    local centerX = SolarPivot.AbsoluteSize.X * 0.5
+    local centerY = SolarPivot.AbsoluteSize.Y * 0.5
+    for _, p in ipairs(activePlanets) do
+        local theta = p.angle + (elapsedTime * p.speed)
+        local px = centerX + math.cos(theta) * p.radius
+        local py = centerY + math.sin(theta) * p.radius
+        p.body.Position = UDim2.new(0, px, 0, py)
+    end
+
+    -- Equalizer bars motion
+    for _, item in ipairs(eqBars) do
+        local h = 0.22 + math.abs(math.sin(elapsedTime * 5.5 + item.phase)) * 0.78
+        item.bar.Size = UDim2.new(1 / barCount - 0.012, 0, h, 0)
+    end
+end)
+
+-- Loading Progress Sequence (0% -> 100% -> Mode Select)
+task.spawn(function()
+    local stages = {
+        {pct = 15, text = "ALIGNING PLANETARY ORBITS..."},
+        {pct = 39, text = "SPOOLING SOLAR CORE & CROWN..."},
+        {pct = 69, text = "SYNCING OG HAMZA HUB MODULES..."},
+        {pct = 90, text = "SOLAR SYSTEM AT PEAK OUTPUT..."},
+        {pct = 100, text = "READY FOR MODE SELECTION"},
+    }
+
+    for _, st in ipairs(stages) do
+        StageLbl.Text = st.text
+        PercentLbl.Text = ">>>>>> " .. tostring(st.pct) .. "% <<<<<<"
+        TweenService:Create(BarFill, TweenInfo.new(0.55, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+            Size = UDim2.new(st.pct / 100, 0, 1, 0)
+        }):Play()
+        task.wait(0.65)
+    end
+
+    task.wait(0.3)
+    LoadCard.Visible = false
+    ModeModal.Visible = true
+end)
+
+ContinueBtn.MouseButton1Click:Connect(function()
+    if orbitConn then orbitConn:Disconnect() end
+    ModeBadge.Text = chosenMode
+    Backdrop:Destroy()
+    ToggleBtn.Visible = true
+    SetHubVisible(true)
+end)
